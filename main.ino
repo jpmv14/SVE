@@ -13,6 +13,9 @@ bool          mpu6050_pronto            = false;
 unsigned long instante_ultimo_ciclo_ms  = 0;
 unsigned long instante_ultima_espera_ms = 0;
 
+
+EstadoVoo estado_atual_global = EstadoVoo::RAMPA;
+
 // ---------------------------------------------------------------------------
 // GPS NEO-6M: configuracoes adicionais
 // ---------------------------------------------------------------------------
@@ -58,6 +61,9 @@ void tratar_mpu6050() {
   }
 
   const EstadoVoo estado_atual = mpu6050_obter_estado();
+
+  const float     aceleracao_x = mpu6050_obter_aceleracao_x();
+  const float     aceleracao_y = mpu6050_obter_aceleracao_y();
   const float     aceleracao_z = mpu6050_obter_aceleracao_z();
 
   switch (estado_anterior) {
