@@ -93,6 +93,7 @@ void tratar_mpu6050() {
 // ---------------------------------------------------------------------------
 void tratar_neo6m() {
   if (!neo6m_pronto) {
+    Serial.println("ERRO: GPS NEO-6M: Falha na leitura");
     return;
   }
 
@@ -169,20 +170,23 @@ void setup(){
   Wire.begin();  // pinos padrão: GPIO21 (SDA) e GPIO22 (SCL)
   Wire.setClock(CLOCK_I2C_GPS_HZ);
 
+
+  // Sequencia de inicializacao do SVE
+
   mpu6050_pronto = mpu6050_inicializar();
   if (mpu6050_pronto) {
     Serial.println("MPU6050 Initialized");
   } else {
-    Serial.println("ERROR INITIALIZING MPU6050");
+    Serial.println("ERRO: MPU6050 falhou ao inicializar");
   }
 
-  // Inicializacao adicionada: o GPS utiliza o mesmo barramento I2C.
   neo6m_pronto = neo6m::inicializar();
   if (neo6m_pronto) {
     Serial.println("GPS NEO-6M inicializado");
   } else {
-    Serial.println("ERRO: GPS NEO-6M nao respondeu no I2C");
+    Serial.println("ERRO: GPS NEO-6M falhou ao inicializar");
   }
+
 }
 
 void loop(){
@@ -199,4 +203,7 @@ void loop(){
   if (intervalo_passou(instante_ultimo_status_gps_ms, INTERVALO_STATUS_GPS_MS)) {
     imprimir_status_gps();
   }
+
+  // Fazer GO/No-GO para lançamento, GO apenas se todos os sensores estiverem prontos e com leituras confiáveis.
+
 }
