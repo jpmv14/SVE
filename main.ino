@@ -68,17 +68,15 @@ void tratar_mpu6050() {
 
   switch (estado_anterior) {
     case EstadoVoo::RAMPA:
+      // Verificar se isso aqui realmente funciona 
       if (estado_atual == EstadoVoo::QUEIMA) {
         Serial.println("Aceleração vertical (z) acima do limiar de decolagem: Inicio de voo detectado.");
       } else if (intervalo_passou(instante_ultima_espera_ms, INTERVALO_ESPERA_DECOLAGEM_MS)) {
         Serial.println("check");
-        Serial.println(aceleracao_z, 1);
       }
       break;
 
     case EstadoVoo::QUEIMA:
-      Serial.println(aceleracao_z);
-
       if (estado_atual == EstadoVoo::COASTING) {
         registrar_fim_da_subida(aceleracao_z);
       }

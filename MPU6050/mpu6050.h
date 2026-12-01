@@ -90,9 +90,9 @@ inline bool mpu6050_atualizar() {
   d.aceleracao_x  = evento_acel.acceleration.x;
   d.aceleracao_y  = evento_acel.acceleration.y;
   d.aceleracao_z  = evento_acel.acceleration.z;
-  d.rotacao_x     = evento_giro.gyro.x
-  d.rotacao_y     = evento_giro.gyro.y
-  d.rotacao_z     = evento_giro.gyro.z
+  d.rotacao_x     = evento_giro.gyro.x;
+  d.rotacao_y     = evento_giro.gyro.y;
+  d.rotacao_z     = evento_giro.gyro.z;
   d.temperatura_c = evento_temp.temperature;
 
 
