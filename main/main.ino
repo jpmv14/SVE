@@ -1,7 +1,11 @@
 #include <Wire.h>
+
 #include "estado_voo.h"
 #include "MPU6050/mpu6050.h"
 //#include "NEO-6M/sensor_neo6m.h"
+
+
+
 
 
 // FASE DE COASTING TERMINA A EXECUÇÃO POIS NÃO HÁ GATILHO PARA AS OUTRAS FASES
@@ -57,10 +61,10 @@ void registrar_fim_da_subida(float aceleracao_z) { //Por enquanto só registra o
 
 Mpu6050Dados dados_mpu6050 = mpu6050_obter_dados();
 
-void verificar_inclinacao(){
+/*void verificar_inclinacao(){
   float inclinacao = mpu6050_obter_inclinacao();
   Serial.println(inclinacao);
-}
+}*/
 
 void tratar_mpu6050() {
 
@@ -132,7 +136,6 @@ void tratar_mpu6050() {
       }
       break;
     case EstadoVoo::COASTING:
-      verificar_inclinacao();
       break;
     default:
       break;  // demais estados ainda não são tratados
@@ -218,7 +221,8 @@ void imprimir_status_gps() {
 void setup(){
   Serial.begin(TAXA_BAUD);
   Serial.println("ESP32 Inicializado");
-
+  myServo.attach(servoPin);  // Uses default pulse widths (544 to 2400 us)
+  myServo.write(0);  
   Wire.begin();  // pinos padrão: GPIO21 (SDA) e GPIO22 (SCL)
   Wire.setClock(CLOCK_I2C_GPS_HZ);
 

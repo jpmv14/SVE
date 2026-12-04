@@ -6,6 +6,7 @@
 #include <Arduino.h>
 #include <Wire.h>
 #include <Adafruit_MPU6050.h>
+#include <ESP32Servo.h>
 #include <Adafruit_Sensor.h>
 #include <math.h>
 
@@ -19,6 +20,10 @@
    - [] Determinar o angulo para soltar o paraquedas e implementar
    - [] teste
 */
+
+
+Servo myServo;
+const int servoPin = 18;
 
 // ---------------------------------------------------------------------------
 // Configuração
@@ -63,8 +68,12 @@ inline Mpu6050Dados &mpu6050_dados()
 
 // Configura o sensor (faixa de +-16 g). Devolve false se ele não responder.
 // Chamar uma vez, no setup(), depois de Wire.begin().
+
+
 inline bool mpu6050_inicializar()
 {
+  myServo.attach(servoPin);  
+  myServo.write(0); 
   Mpu6050Dados &d = mpu6050_dados();
 
   if (!d.sensor.begin(MPU6050_ENDERECO_I2C, &Wire))
@@ -139,6 +148,7 @@ inline bool mpu6050_atualizar()
     if(mpu6050_obter_inclinacao() > 85.0f) {
       d.estado_atual = EstadoVoo::DESCIDA;
       Serial.println("Fase de descida detectada...");
+      myServo.write(180);
     }
     break;
   default:
